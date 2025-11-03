@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<style>
+			@font-face {
+				font-family: "petaksquare";
+				src: url("PetakSquare-Regular.ttf") format("truetype");
+				font-weight: normal;
+				font-style: normal;
+				font-display: swap; /* or block/optional */
+			}
+		</style>
+	</head>
+<body style="background:#101010">
+
+<div style="display: flex;align-items: center;justify-content: center;">
+	<canvas id="board" width="1280" height="800" style="background:#000000"></canvas>
+</div>
+
+ <script src="engine.js"></script>
+ <script src="intro.js"></script>
+ <script src="play.js"></script>
+ <script src="score.js"></script>
+ <script src="preload.js"></script>
+ <script>
+	
+	const Sprites = {
+		TANK:0,
+		BLOCK:4
+	};
+
+	const TankStatus = {
+		PLAYING:0,
+		LOST:1,
+		WIN:2
+	};
+
+	var score = 0;
+	var tankWin = new Sprite(board, 'tankwin.png', 200);
+	var tankFail = new Sprite(board, 'tankfail.png', 200);
+	var tankLive = new Sprite(board, 'tanklive.png', 10);
+
+	const BLOCKSNUM = 20;
+	var blocks = [];
+ 
+	var sprites = new Sprite(board, 'sprites.png', 32);
+	var bullets = new Sprite(board, 'bullet.png', 16);
+	var tank = {x:640, y:360, status:TankStatus.PLAYING, bullets:BLOCKSNUM};
+	var bullet = {x:0, y:0, dx:0, dy:0, status:false, direccion:0};
+
+	function generateBlocks(){
+		blocks = [];	// Reset
+		for (let i = 0; i < BLOCKSNUM; i++) {
+			const block = {
+				x: Math.floor(Math.random() * (1238 - 10 + 1)) + 10,
+				y: Math.floor(Math.random() * (758 - 10 + 1)) + 10,
+				status: true
+			};
+			blocks.push(block);
+		}
+	}
+
+	startGame(preloadRoom);
+	
+</script>
+</body>
+</html>
